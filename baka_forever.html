@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050208"><title>For Baka — A Little Forever</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050208;color:#ffe8ef;font-family:Georgia,serif;touch-action:manipulation}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#shade{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 5%,#050208a8 72%,#030105 100%);pointer-events:none}
+#ui{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:26px;pointer-events:none}
+.panel{width:min(620px,100%);display:none;animation:rise 1.2s ease both;text-shadow:0 2px 20px #000}
+.panel.active{display:block}
+.kicker{font:10px Arial,sans-serif;letter-spacing:.36em;text-transform:uppercase;color:#e8a6b8;margin-bottom:18px}
+h1{font-size:clamp(42px,11vw,82px);font-weight:400;line-height:.94;margin:8px 0 20px;color:#fff0f3}
+h1 em{color:#ff668c;font-style:italic}
+p{font-size:clamp(15px,4vw,19px);line-height:1.7;color:#e5cbd4;margin:12px auto;max-width:480px}
+button{pointer-events:auto;border:1px solid #d65a7d;color:#fff1f5;background:linear-gradient(135deg,#65132fdd,#220b24ee);border-radius:40px;padding:14px 24px;font-size:14px;letter-spacing:.08em;margin-top:22px;box-shadow:0 0 30px #d32f6445;cursor:pointer}
+button:active{transform:scale(.97)}
+#hint{position:fixed;bottom:25px;left:0;right:0;text-align:center;color:#c99eae;font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;pointer-events:none}
+#sound{position:fixed;right:14px;top:14px;z-index:5;border:1px solid #7b3a55;background:#140914bb;border-radius:30px;color:#f7cbd7;padding:9px 13px;font:11px Arial,sans-serif}
+#skip{position:fixed;left:14px;top:14px;z-index:5;background:#14091488;border-color:#573046;padding:9px 12px;font:10px Arial,sans-serif}
+#letter{font-size:clamp(17px,4.6vw,22px);line-height:1.8;color:#4b1830;text-shadow:none;background:linear-gradient(145deg,#fff0e7,#f5cad6);padding:26px 24px;border-radius:4px;box-shadow:0 0 70px #ff628866;max-width:490px;margin:auto;display:none}
+#letter.show{display:block;animation:rise .9s ease both}
+#letter strong{color:#9d204d;font-size:1.2em}
+#reasons{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;max-width:430px;margin:22px auto}
+.star{border:1px solid #8c4564;border-radius:50%;aspect-ratio:1;background:radial-gradient(circle,#45132f,#100713);color:#ffd6e1;font-size:22px;padding:0;margin:0;box-shadow:0 0 17px #ff4d8440}
+.star.opened{background:radial-gradient(circle,#ff8aaa,#77153d);color:#fff}
+#reason{min-height:52px;font-size:18px;color:#ffd8e3}
+#finalLine{font-size:clamp(25px,7vw,48px);color:#ff9bb5;line-height:1.2;margin:20px auto}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
+</style></head>
+<body>
+<canvas id="c"></canvas><div id="shade"></div>
+<button id="sound">♫ SOUND OFF</button><button id="skip">RESTART ✦</button>
+<div id="ui">
+ <section class="panel active" id="p0"><div class="kicker">A hidden place beyond the stars</div><h1>For you,<br><em>baka.</em></h1><p>Somewhere between a thousand stars, I made a little world with your name written in it.</p><button id="begin">TOUCH THE STAR ✦</button></section>
+ <section class="panel" id="p1"><div class="kicker">The secret garden</div><h1>A world that<br><em>blooms for you.</em></h1><p>Touch the glowing seed. Let a little piece of magic grow.</p><button id="grow">LET IT BLOOM 🌹</button></section>
+ <section class="panel" id="p2"><div class="kicker">A keepsake from my heart</div><h1>A letter<br><em>for baka.</em></h1><p>There are things a simple message cannot hold.</p><button id="openLetter">UNSEAL THE LETTER</button><div id="letter">Dear <strong>baka</strong>,<br><br>Happy ten months to us. Thank you for every laugh, every little moment, and all the memories that have become part of my favourite story.<br><br>I don't need every day to be perfect. I just hope we keep finding reasons to smile, keep learning about each other, and keep making beautiful memories together.<br><br>Here's to our next chapter, and all the little adventures still waiting for us.<br><br><strong>Always cheering for us. ❤️</strong></div></section>
+ <section class="panel" id="p3"><div class="kicker">A constellation of reasons</div><h1>Ten stars.<br><em>Ten little reasons.</em></h1><p>Tap each star to reveal a reason you're precious to me.</p><div id="reasons">
+ <button class="star" data-msg="Your smile makes an ordinary day feel special.">✦</button><button class="star" data-msg="You make little conversations mean a lot.">✦</button><button class="star" data-msg="I love the tiny things that make you, you.">✦</button><button class="star" data-msg="You bring warmth into my world.">✦</button><button class="star" data-msg="Our memories are treasures I keep close.">✦</button>
+ <button class="star" data-msg="You give me new moments to look forward to.">✦</button><button class="star" data-msg="You make being silly feel perfectly okay.">✦</button><button class="star" data-msg="Every chapter is brighter with you in it.">✦</button><button class="star" data-msg="There is only one you, and that's my favourite.">✦</button><button class="star" data-msg="I'm grateful our paths crossed.">✦</button></div><p id="reason">Choose a star to light it up.</p><button id="toEnd">FOLLOW THE LIGHT ✧</button></section>
+ <section class="panel" id="p4"><div class="kicker">Our story keeps going</div><h1>In every universe,<br><em>I'd choose this story.</em></h1><div id="finalLine">10 Months Down,<br>Forever To Go ❤️</div><p>Thank you for being part of my universe, baka.</p><button id="wish">MAKE A WISH ✨</button><p style="font-size:12px;color:#c99eae">A little forever, made just for you.</p></section>
+</div><div id="hint">Tap the star to begin</div>
+<script>
+const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');let W,H,dpr,stars=[],dust=[],petals=[],mode=0,rose=0,burst=0,mouse={x:0,y:0};
+function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.floor(W*H/4800)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.3,a:Math.random(),v:Math.random()*.012+.002}));}
+addEventListener('resize',resize);resize();
+function draw(){ctx.clearRect(0,0,W,H);let g=ctx.createRadialGradient(W*.5,H*.48,5,W*.5,H*.5,Math.max(W,H)*.75);g.addColorStop(0,mode>0?'#321024':'#201027');g.addColorStop(.48,'#100817');g.addColorStop(1,'#040207');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+stars.forEach(s=>{s.a+=s.v;if(s.a>1||s.a<0)s.v*=-1;ctx.globalAlpha=.2+Math.abs(Math.sin(s.a*3))*0.8;ctx.fillStyle='#ffe3ed';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,7);ctx.fill()});ctx.globalAlpha=1;
+let cx=W/2,cy=H*.49;
+if(mode===0){let r=Math.min(W,H)*.17;ctx.save();ctx.translate(cx,cy);ctx.rotate(Date.now()*.00012);for(let i=0;i<3;i++){ctx.beginPath();ctx.ellipse(0,0,r*(1+i*.22),r*.38,i*.7,0,Math.PI*2);ctx.strokeStyle=`rgba(255,120,164,${.25-i*.05})`;ctx.lineWidth=1;ctx.stroke()}ctx.restore();glow(cx,cy,10+Math.sin(Date.now()*.002)*4,'#ff709b',30);ctx.fillStyle='#ffe6ed';ctx.font='26px Georgia';ctx.textAlign='center';ctx.fillText('✦',cx,cy+9)}
+if(mode>=1){for(let i=0;i<30;i++){let a=i*Math.PI*2/30+Date.now()*.0002;let r=60+(i%4)*18;glow(cx+Math.cos(a)*r,cy+Math.sin(a)*r,2,'#ffb0c7',12)}}
+if(mode>=2){drawRose(cx,cy+20,rose)}
+if(mode>=3){for(let i=0;i<10;i++){let a=i*Math.PI*2/10-Date.now()*.00008;let r=Math.min(W,H)*.28;let x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;glow(x,y,3,'#ff91b5',20)}}
+petals.forEach((p,i)=>{p.y+=p.v;p.x+=Math.sin(p.y*.018)*.7;p.rot+=p.rv;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.color;ctx.globalAlpha=p.alpha;ctx.beginPath();ctx.ellipse(0,0,p.r,p.r*.55,0,0,7);ctx.fill();ctx.restore();if(p.y>H+20)petals.splice(i,1)});ctx.globalAlpha=1;
+if(burst>0){for(let i=0;i<3;i++){let a=Math.random()*6.28,r=Math.random()*burst;glow(cx+Math.cos(a)*r,cy+Math.sin(a)*r,Math.random()*2+1,'#ff8dad',15)}burst*=.94;if(burst<1)burst=0}
+requestAnimationFrame(draw)}
+function glow(x,y,r,color,blur){ctx.save();ctx.shadowColor=color;ctx.shadowBlur=blur;ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.restore()}
+function drawRose(x,y,s){if(s<=0)return;ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.shadowColor='#ff285f';ctx.shadowBlur=30;for(let i=0;i<8;i++){ctx.rotate(Math.PI/4);let gr=ctx.createRadialGradient(0,-15,2,0,-15,29);gr.addColorStop(0,'#ffb3c7');gr.addColorStop(.5,'#e62b61');gr.addColorStop(1,'#630c31');ctx.fillStyle=gr;ctx.beginPath();ctx.ellipse(0,-17,17,29,0,0,Math.PI*2);ctx.fill()}ctx.fillStyle='#ff9db7';ctx.beginPath();ctx.arc(0,0,9,0,7);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#39804c';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(0,22);ctx.lineTo(0,125);ctx.stroke();ctx.fillStyle='#3b9157';ctx.beginPath();ctx.ellipse(-16,76,22,8,-.5,0,7);ctx.ellipse(17,97,22,8,.5,0,7);ctx.fill();ctx.restore()}
+function petalsBurst(n=30){for(let i=0;i<n;i++)petals.push({x:Math.random()*W,y:-Math.random()*H*.5,r:3+Math.random()*5,v:1+Math.random()*2,rv:Math.random()*.1,rot:Math.random()*6,alpha:.5+Math.random()*.5,color:['#a91646','#f45d87','#ffb4c8'][i%3]})}
+function show(n){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('p'+n).classList.add('active');mode=n;document.getElementById('hint').textContent=['Tap the star to begin','Tap LET IT BLOOM','Open the letter','Light all ten stars','Make a wish'][n];}
+document.getElementById('begin').onclick=()=>{show(1);burst=130};
+document.getElementById('grow').onclick=()=>{rose=1;petalsBurst(40);burst=180;show(2)};
+document.getElementById('openLetter').onclick=()=>{document.getElementById('letter').classList.add('show');petalsBurst(12)};
+document.querySelectorAll('.star').forEach(b=>b.onclick=()=>{b.classList.add('opened');document.getElementById('reason').textContent=b.dataset.msg;glow(W/2,H/2,8,'#ff7ba4',35);burst=70});
+document.getElementById('toEnd').onclick=()=>{show(4);petalsBurst(55);burst=220};
+document.getElementById('wish').onclick=()=>{petalsBurst(100);burst=320;document.getElementById('finalLine').innerHTML='10 Months Down,<br>Forever To Go ❤️';document.getElementById('hint').textContent='May your wish sparkle among the stars.'};
+document.getElementById('skip').onclick=()=>{rose=0;document.getElementById('letter').classList.remove('show');document.querySelectorAll('.star').forEach(b=>b.classList.remove('opened'));document.getElementById('reason').textContent='Choose a star to light it up.';show(0)};
+canvas.addEventListener('pointerdown',e=>{glow(e.clientX,e.clientY,7,'#ff8aaa',28);burst=50;if(mode===0){document.getElementById('begin').click()}else if(mode===1){document.getElementById('grow').click()}});
+let ac=null,on=false,timer=null,idx=0;const seq=[261.63,329.63,392,523.25,440,392,293.66,349.23,440,587.33,523.25,392];
+function chime(f,t,d){let o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.035,t+.07);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)}
+document.getElementById('sound').onclick=async()=>{if(!on){ac=ac||new(window.AudioContext||window.webkitAudioContext)();await ac.resume();on=true;function tick(){if(!on)return;let t=ac.currentTime;chime(seq[idx++%seq.length],t,2.2);if(idx%3===0)chime(seq[(idx+4)%seq.length]/2,t,3);timer=setTimeout(tick,1050)}tick();document.getElementById('sound').textContent='♫ SOUND ON'}else{on=false;clearTimeout(timer);await ac.suspend();document.getElementById('sound').textContent='♫ SOUND OFF'}};
+draw();
+</script></body></html>
